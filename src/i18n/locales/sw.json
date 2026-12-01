@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "Burundi Smart Service",
+    "tagline": "Plateforme unifiée pour citoyens, entreprises et services publics"
+  },
+  "nav": {
+    "login": "Se connecter",
+    "register": "Créer un compte"
+  }
+}

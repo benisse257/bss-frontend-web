@@ -1,0 +1,1 @@
+export function EmptyState({ title='Aucune donnée', description='Contenu disponible dès connexion au backend.' }: {title?:string; description?:string}){ return <div className="card" style={{padding:'1rem'}}><strong>{title}</strong><p className="muted">{description}</p></div> }

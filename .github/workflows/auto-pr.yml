@@ -1,0 +1,43 @@
+name: Auto Create & Merge Pull Request
+
+on:
+  push:
+    branches:
+      - dev-benisse
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-and-merge-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create and Auto-Merge Pull Request to develop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 1. Vérifier si une PR est déjà ouverte
+          EXISTING_PR=$(gh pr list --base develop --head dev-benisse --state open --json number --jq '.[0].number')
+
+          # 2. Créer la PR si elle n'existe pas encore
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --base develop \
+              --head dev-benisse \
+              --title "feat: mise à jour automatique depuis dev-benisse" \
+              --body "Pull Request générée automatiquement suite à un push sur \`dev-benisse\`."
+            echo "Pull Request créée avec succès."
+          else
+            echo "Une Pull Request est déjà ouverte (#$EXISTING_PR)."
+          fi
+
+          # 3. Activer l'auto-merge sur la PR (C'est ici que va ton bloc)
+          PR_NUMBER=$(gh pr list --base develop --head dev-benisse --state open --json number --jq '.[0].number')
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr merge "$PR_NUMBER" --auto --squash
+            echo "Auto-merge activé pour la PR #$PR_NUMBER."
+          fi

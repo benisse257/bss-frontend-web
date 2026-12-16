@@ -1,1 +1,0 @@
-export function useProductFavorites(){ return {} }

@@ -1,1 +1,0 @@
-export function LoadingPage(){ return <div className="page"><p>Chargement...</p></div> }

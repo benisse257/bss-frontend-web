@@ -1,0 +1,62 @@
+
+name: BSS Frontend CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - test/gitleaks
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  frontend-ci:
+    name: Frontend Quality and Security
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Recuperer le code source
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # 2. Installer Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Installer les dependances
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Verifier la qualite du code
+      - name: Run ESLint
+        run: npm run lint
+
+      # 5. Executer les tests
+      - name: Run Vitest
+        run: npm test
+
+      # 6. Compiler le frontend
+      - name: Build frontend
+        run: npm run build
+
+      # 7. Analyser le code avec SonarQube Cloud
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io

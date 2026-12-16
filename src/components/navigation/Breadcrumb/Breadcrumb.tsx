@@ -1,1 +1,0 @@
-export function Breadcrumb({ items }: { items: string[] }) { return <p className="muted" style={{marginBottom:'.5rem'}}>{items.join(' / ')}</p> }

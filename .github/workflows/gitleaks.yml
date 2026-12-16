@@ -1,4 +1,3 @@
-
 name: Gitleaks Security Scan
 
 on:
@@ -6,10 +5,14 @@ on:
     branches:
       - develop
       - main
+      - test/gitleaks
+
   pull_request:
     branches:
       - develop
       - main
+      - test/gitleaks
+
   workflow_dispatch:
 
 permissions:
